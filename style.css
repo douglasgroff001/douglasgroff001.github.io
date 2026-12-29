@@ -114,18 +114,41 @@ header.scrolled {
     background-color: rgba(74, 144, 217, 0.45);
 }
 
+/* ========== BOTÃO HAMBÚRGUER (3 barras → X) ========== */
 .menu-hamburguer {
     display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
     background: transparent;
     border: none;
-    color: #fff;
-    font-size: 1.8rem;
     cursor: pointer;
-    transition: var(--transicao);
-    padding: 5px;
-    line-height: 1;
+    padding: 0;
+    position: relative;
+    z-index: 1001;
 }
-.menu-hamburguer.open { transform: rotate(90deg); }
+
+.menu-hamburguer span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+}
+
+.menu-hamburguer.open span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+}
+.menu-hamburguer.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.menu-hamburguer.open span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
 
 /* ========== SEÇÕES ========== */
 main { display: block; }
@@ -416,7 +439,7 @@ footer ul li a:focus-visible {
 }
 
 @media (max-width: 768px) {
-    .menu-hamburguer { display: block; }
+    .menu-hamburguer { display: flex; }
     #menu-items {
         position: fixed;
         top: var(--header-altura);
