@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
         menuHamburguer.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
     });
 
-    // Fecha ao clicar em um link do menu
     menuItems.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             menuItems.classList.remove("active");
@@ -25,7 +24,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Fecha ao clicar fora do menu (mobile)
     document.addEventListener("click", function (e) {
         if (window.innerWidth > 768) return;
         if (!menuItems.contains(e.target) && !menuHamburguer.contains(e.target)) {
