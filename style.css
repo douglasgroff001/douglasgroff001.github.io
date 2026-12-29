@@ -189,46 +189,49 @@ section p { margin-bottom: 15px; font-size: 1.05rem; }
 /* ========== HOME ========== */
 #home {
     min-height: calc(100vh - var(--header-altura));
+    max-width: 1100px;              /* limita a largura total no desktop */
+    margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: clamp(40px, 6vw, 100px);
-    padding-top: calc(var(--header-altura) + 40px);
-    padding-bottom: 60px;
+    justify-content: space-between;
+    gap: clamp(30px, 5vw, 70px);
+    padding: calc(var(--header-altura) + 40px) 20px 60px;
     flex-wrap: wrap;
 }
 
 .intro-text {
-    flex: 1 1 420px;
-    min-width: 300px;
-    max-width: 640px;
+    flex: 1 1 400px;
+    min-width: 280px;
+    max-width: 580px;
 }
 
 .intro-text h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
     color: var(--cor-primaria);
     margin-bottom: 20px;
     line-height: 1.2;
 }
 
 .intro-text p {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--cor-texto-claro);
-    max-width: 600px;
+    max-width: 520px;
 }
 
 .intro-img {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 10px;                  /* respiro para a sombra/borda não cortar */
 }
 
 .foto-perfil {
-    width: clamp(280px, 30vw, 420px);
-    height: clamp(280px, 30vw, 420px);
+    width: clamp(240px, 24vw, 340px);   /* teto reduzido de 420 → 340 */
+    height: clamp(240px, 24vw, 340px);
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 25%;        /* foca mais no rosto que no tronco */
     border: 6px solid var(--cor-fundo-alt);
     box-shadow: var(--sombra-hover);
     transition: var(--transicao);
