@@ -3,7 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuHamburguer = document.querySelector(".menu-hamburguer");
     const menuItems = document.querySelector("#menu-items");
 
-    if (!menuHamburguer || !menuItems) return;
+    if (!menuHamburguer || !menuItems) {
+        console.warn("Menu hambúrguer: elementos não encontrados no DOM.");
+        return;
+    }
 
     menuHamburguer.addEventListener("click", function () {
         const aberto = menuItems.classList.toggle("active");
@@ -12,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
         menuHamburguer.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
     });
 
+    // Fecha ao clicar em um link do menu
     menuItems.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             menuItems.classList.remove("active");
@@ -21,6 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Fecha ao clicar fora do menu (mobile)
     document.addEventListener("click", function (e) {
         if (window.innerWidth > 768) return;
         if (!menuItems.contains(e.target) && !menuHamburguer.contains(e.target)) {
@@ -145,4 +150,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }, { rootMargin: "-40% 0px -50% 0px" });
 
-    secoes.forEach(function (secao) { observer.observe(
+    secoes.forEach(function (secao) { observer.observe(secao); });
+});
