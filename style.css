@@ -134,19 +134,17 @@ section {
     padding: 100px 20px;
     max-width: 1200px;
     margin: 0 auto;
-    /* Fallback: visível por padrão; JS adiciona .visible para animar */
     opacity: 1;
     transform: none;
 }
 
-/* Só aplica a animação se o JS estiver ativo */
 .js section {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .js section.visible { opacity: 1; transform: translateY(0); }
-.js #home { opacity: 1; transform: none; } /* home sempre visível */
+.js #home { opacity: 1; transform: none; }
 
 section h2 {
     font-size: 2rem;
@@ -171,30 +169,51 @@ section p { margin-bottom: 15px; font-size: 1.05rem; }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 60px;
+    gap: clamp(40px, 6vw, 100px);
     padding-top: calc(var(--header-altura) + 40px);
     padding-bottom: 60px;
     flex-wrap: wrap;
 }
-.intro-text { flex: 1; min-width: 300px; }
+
+.intro-text {
+    flex: 1 1 420px;
+    min-width: 300px;
+    max-width: 640px;
+}
+
 .intro-text h1 {
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     color: var(--cor-primaria);
     margin-bottom: 20px;
     line-height: 1.2;
 }
-.intro-text p { font-size: 1.15rem; color: var(--cor-texto-claro); max-width: 600px; }
 
-.intro-img { flex: 0 0 auto; }
+.intro-text p {
+    font-size: 1.15rem;
+    color: var(--cor-texto-claro);
+    max-width: 600px;
+}
+
+.intro-img {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .foto-perfil {
-    width: 280px; height: 280px;
+    width: clamp(280px, 30vw, 420px);
+    height: clamp(280px, 30vw, 420px);
     border-radius: 50%;
     object-fit: cover;
     border: 6px solid var(--cor-fundo-alt);
     box-shadow: var(--sombra-hover);
     transition: var(--transicao);
 }
-.foto-perfil:hover { transform: scale(1.03); }
+
+.foto-perfil:hover {
+    transform: scale(1.03);
+}
 
 /* ========== SOBRE ========== */
 #sobre {
@@ -385,9 +404,13 @@ footer ul li a:focus-visible {
 
 /* ========== RESPONSIVIDADE ========== */
 @media (max-width: 900px) {
-    #home { flex-direction: column-reverse; text-align: center; gap: 40px; }
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+    }
+    .intro-text { max-width: 100%; }
     .intro-text p { margin: 0 auto; }
-    .foto-perfil { width: 220px; height: 220px; }
     #menu-items ul { gap: 2px; }
     #menu-items a { font-size: 0.85rem; padding: 6px 10px; }
 }
